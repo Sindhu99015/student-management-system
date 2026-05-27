@@ -3,7 +3,7 @@ function login(){
     let email = document.getElementById("email").value;
     let password = document.getElementById("password").value;
 
-    if(email === "admin@gmail.com" && password === "1234"){
+    if(email === "nanditha1@gmail.com" && password === "Nanditha123"){
 
         alert("Login Successful");
 
@@ -13,7 +13,7 @@ function login(){
 
     else{
 
-        alert("Invalid Login");
+        alert("Invalid Email or Password");
 
     }
 
@@ -35,7 +35,7 @@ function searchStudent(){
 
     let tr = table.getElementsByTagName("tr");
 
-    for(let i=1; i<tr.length; i++){
+    for(let i = 1; i < tr.length; i++){
 
         let td = tr[i].getElementsByTagName("td")[0];
 
