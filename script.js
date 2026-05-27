@@ -27,6 +27,96 @@ function logout(){
 
 }
 
+function addStudent(){
+
+    let name = document.getElementById("name").value;
+
+    let studentClass = document.getElementById("studentClass").value;
+
+    let marks = document.getElementById("marks").value;
+
+    let fees = document.getElementById("fees").value;
+
+    let student = {
+        name:name,
+        studentClass:studentClass,
+        marks:marks,
+        fees:fees
+    };
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    displayStudents();
+
+    document.getElementById("name").value = "";
+    document.getElementById("studentClass").value = "";
+    document.getElementById("marks").value = "";
+    document.getElementById("fees").value = "";
+
+}
+
+function displayStudents(){
+
+    let table = document.getElementById("studentTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Marks</th>
+            <th>Fees</th>
+        </tr>
+    `;
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    students.forEach((student)=>{
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = student.name;
+        row.insertCell(1).innerHTML = student.studentClass;
+        row.insertCell(2).innerHTML = student.marks;
+        row.insertCell(3).innerHTML = student.fees;
+
+    });
+
+}
+
+function loadAttendance(){
+
+    let table = document.getElementById("attendanceTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Name</th>
+            <th>Attendance</th>
+        </tr>
+    `;
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    students.forEach((student)=>{
+
+        let row = table.insertRow();
+
+        row.insertCell(0).innerHTML = student.name;
+
+        row.insertCell(1).innerHTML = `
+            <select>
+                <option>Present</option>
+                <option>Absent</option>
+            </select>
+        `;
+
+    });
+
+}
+
 function searchStudent(){
 
     let input = document.getElementById("search").value.toLowerCase();
@@ -61,28 +151,18 @@ function searchStudent(){
 
 }
 
-function addStudent(){
+window.onload = function(){
 
-    let name = document.getElementById("name").value;
+    if(document.getElementById("studentTable")){
 
-    let studentClass = document.getElementById("studentClass").value;
+        displayStudents();
 
-    let marks = document.getElementById("marks").value;
+    }
 
-    let fees = document.getElementById("fees").value;
+    if(document.getElementById("attendanceTable")){
 
-    let table = document.getElementById("studentTable");
+        loadAttendance();
 
-    let row = table.insertRow();
-
-    row.insertCell(0).innerHTML = name;
-    row.insertCell(1).innerHTML = studentClass;
-    row.insertCell(2).innerHTML = marks;
-    row.insertCell(3).innerHTML = fees;
-
-    document.getElementById("name").value = "";
-    document.getElementById("studentClass").value = "";
-    document.getElementById("marks").value = "";
-    document.getElementById("fees").value = "";
+    }
 
 }

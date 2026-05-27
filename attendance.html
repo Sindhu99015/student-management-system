@@ -1,51 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Attendance</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
+
+<!-- SIDEBAR -->
 
 <div class="sidebar">
 
     <h2>🎓 School ERP</h2>
 
     <a href="dashboard.html">Dashboard</a>
+
     <a href="students.html">Students</a>
+
     <a href="attendance.html">Attendance</a>
+
+    <a href="reports.html">Reports</a>
+
+    <a href="settings.html">Settings</a>
+
+    <button onclick="logout()">Logout</button>
 
 </div>
 
+<!-- MAIN CONTENT -->
+
 <div class="main-content">
 
+    <!-- NAVBAR -->
+
     <div class="navbar">
-        <h1>Attendance</h1>
+
+        <h1>Student Attendance</h1>
+
     </div>
 
-    <table>
+    <!-- ATTENDANCE TABLE -->
+
+    <table id="attendanceTable">
 
         <tr>
-            <th>Name</th>
-            <th>Status</th>
-        </tr>
 
-        <tr>
-            <td>Rahul</td>
-            <td>Present</td>
-        </tr>
+            <th>Student Name</th>
 
-        <tr>
-            <td>Priya</td>
-            <td>Absent</td>
+            <th>Attendance Status</th>
+
         </tr>
 
     </table>
 
 </div>
 
+<script src="script.js"></script>
+
 </body>
+
 </html>
