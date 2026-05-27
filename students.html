@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Students</title>
 
     <link rel="stylesheet" href="style.css">
@@ -28,6 +30,18 @@
         <h1>Students</h1>
     </div>
 
+    <input type="text" id="name" placeholder="Student Name">
+
+    <input type="text" id="studentClass" placeholder="Class">
+
+    <input type="number" id="marks" placeholder="Marks">
+
+    <input type="text" id="fees" placeholder="Fees Status">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <br><br>
+
     <input type="text" id="search" placeholder="Search by Name" onkeyup="searchStudent()">
 
     <table id="studentTable">
@@ -39,20 +53,6 @@
             <th>Fees</th>
         </tr>
 
-        <tr>
-            <td>Rahul</td>
-            <td>10A</td>
-            <td>89</td>
-            <td>Paid</td>
-        </tr>
-
-        <tr>
-            <td>Priya</td>
-            <td>9B</td>
-            <td>92</td>
-            <td>Pending</td>
-        </tr>
-
     </table>
 
 </div>
@@ -60,4 +60,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>

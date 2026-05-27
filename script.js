@@ -60,3 +60,29 @@ function searchStudent(){
     }
 
 }
+
+function addStudent(){
+
+    let name = document.getElementById("name").value;
+
+    let studentClass = document.getElementById("studentClass").value;
+
+    let marks = document.getElementById("marks").value;
+
+    let fees = document.getElementById("fees").value;
+
+    let table = document.getElementById("studentTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = studentClass;
+    row.insertCell(2).innerHTML = marks;
+    row.insertCell(3).innerHTML = fees;
+
+    document.getElementById("name").value = "";
+    document.getElementById("studentClass").value = "";
+    document.getElementById("marks").value = "";
+    document.getElementById("fees").value = "";
+
+}
